@@ -304,4 +304,349 @@
         <circle cx="50" cy="42" r="9" fill="#fff"/><circle cx="70" cy="42" r="9" fill="#fff"/>
         <circle cx="50" cy="42" r="5.5" fill="#e0a030"/><circle cx="70" cy="42" r="5.5" fill="#e0a030"/>
         <circle cx="50" cy="42" r="3" fill="#111"/><circle cx="70" cy="42" r="3" fill="#111"/>
-        <circle cx="48.8" cy="40.6" r="1.2" fill="#fff"/><circle
+        <circle cx="48.8" cy="40.6" r="1.2" fill="#fff"/><circle cx="68.8" cy="40.6" r="1.2" fill="#fff"/>
+      </g>
+      <path d="M60 46 L54 55 L66 55 Z" fill="#e8892b"/>
+      <path d="M36 64 Q60 76 84 64 L84 72 Q60 84 36 72 Z" fill="#8c1b34"/>
+      <path d="M36 68 Q60 80 84 68" stroke="#e2b04a" stroke-width="2.4" fill="none"/>
+    </svg>
+  </div>
+
+  <button class="envelope-btn" id="envelope" type="button" aria-label="Buka surat dari burung hantu">
+    <span class="glow"></span>
+    <span class="env" aria-hidden="true">
+      <span class="back"></span>
+      <span class="card"></span>
+      <span class="front"></span>
+      <span class="flap"></span>
+      <span class="seal">C</span>
+    </span>
+    <span class="bloom-spot" id="bloomSpot" aria-hidden="true"></span>
+  </button>
+  <p class="hint">Ketuk surat dari burung hantu 🦉</p>
+</div>
+
+<!-- Surat -->
+<main class="letter-wrap" id="letters" hidden>
+  <article class="paper" id="paper" aria-live="polite"></article>
+
+  <section class="ask" id="ask" hidden>
+    <p>Maafin aku yaaa, bby? 🥺👉👈</p>
+    <div class="choices" id="choices">
+      <button class="btn yes" id="yes" type="button">Maafin 💕</button>
+      <button class="btn no" id="no" type="button">Nggak mau</button>
+    </div>
+  </section>
+</main>
+
+<div class="fx" id="fx" aria-hidden="true"></div>
+
+<!-- Voldemort (versi imut) -->
+<div class="vold" id="vold" aria-hidden="true">
+  <div class="bubble" id="bubble"></div>
+  <svg viewBox="0 0 120 150">
+    <path d="M18 150 L30 78 Q60 66 90 78 L102 150 Z" fill="#150a12"/>
+    <path d="M60 84 L60 150" stroke="#2a1522" stroke-width="2"/>
+    <path d="M30 84 L8 130 L24 138 L44 100 Z" fill="#150a12"/>
+    <path d="M90 84 L106 122 L92 130 L76 100 Z" fill="#150a12"/>
+    <path d="M36 80 Q60 96 84 80 L84 70 Q60 60 36 70 Z" fill="#241019"/>
+    <circle cx="16" cy="134" r="6" fill="#e6e2d8"/>
+    <circle cx="100" cy="124" r="6" fill="#e6e2d8"/>
+    <line x1="102" y1="122" x2="118" y2="94" stroke="#c9a874" stroke-width="3" stroke-linecap="round"/>
+    <circle class="tip" cx="118" cy="92" r="3.5" fill="#7cfc8a"/>
+    <ellipse cx="35" cy="48" rx="4" ry="7" fill="#e0ddd2"/>
+    <ellipse cx="85" cy="48" rx="4" ry="7" fill="#e0ddd2"/>
+    <ellipse cx="60" cy="46" rx="25" ry="30" fill="#e8e5dc"/>
+    <ellipse cx="50" cy="42" rx="6" ry="4" fill="#fff"/><ellipse cx="70" cy="42" rx="6" ry="4" fill="#fff"/>
+    <circle cx="50" cy="42" r="3" fill="#d11"/><circle cx="70" cy="42" r="3" fill="#d11"/>
+    <rect x="49.3" y="39.5" width="1.4" height="5" fill="#000"/><rect x="69.3" y="39.5" width="1.4" height="5" fill="#000"/>
+    <path d="M42 34 L58 38 M78 34 L62 38" stroke="#b8b4a6" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M56 56 q-1 3 0 5 M64 56 q1 3 0 5" stroke="#8a867a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <ellipse cx="41" cy="58" rx="6" ry="3.5" fill="#ff9db5" opacity=".75"/>
+    <ellipse cx="79" cy="58" rx="6" ry="3.5" fill="#ff9db5" opacity=".75"/>
+    <path d="M50 68 Q60 77 70 68" stroke="#7a2630" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </svg>
+</div>
+<div class="spellword" id="spell">Lily-kadabra! 🌸✨</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // ====== Ubah bagian ini kalau mau ======
+  var CONFIG = {
+    nama: "Cila",
+    pengirim: "Aku, pacarmu yang paling sayang kamu"
+  };
+
+  var LETTER = {
+    to: "Untuk Cilaku sayaaang, penyihir terhebat di hatiku 🧙‍♀️🌸",
+    paragraphs: [
+      "Haiii Cilaaa my babyyy 💕 uwu~ Burung hantu ini sengaja kukirim biar suratnya sampe dengan selamat. Aku kangeeen banget, sampe jari-jariku rela ngetik kode demi kamu. Romantis kan? Iyaa dong, kan pacarnya kamu 😳",
+      "Kamu tuh kayak bunga lily: cantik, wangi, dan punya sihir paling kuat sedunia, yaitu bikin hatiku adem tiap liat kamu 🌷 Sihir cinta tuh beneran ada lho, buktinya aku jadi lemeeeh banget tiap kamu senyum.",
+      "Senyummu bikin capekku ilang, ketawamu bikin duniaku kayak pesta di aula penuh lilin melayang ✨ Cuma kamu yang bisa bikin aku senyum-senyum sendiri kayak orang aneh 🥹",
+      "Nah, abis itu... aku mau ngaku dosa dulu 🙈 Maaf yaaa udah jahilin kamu terusss. Aku kira lucu, eh ternyata kamu beneran bete. Hiks. Aku lebih suka liat kamu ketawa daripada manyun, jadi aku janji jahilnya cuma yang bikin kamu senyum aja ✌️",
+      "Jujur ya, muka betemu gemesin bangeeet 🤏 udah dong marahnya, nanti cantiknya luntur... eh nggak deng, tetep cantik 😘 Awas lho, kalo kamu nolak, nanti ada yang jahat muncul 😈 (bercanda... atau nggak 👀)",
+      "Aku sayaaang banget sama kamu, " + CONFIG.nama + ". Hari ini, besok, sampe riwayat commit kita penuh sama kenangan indah 💞"
+    ],
+    sign: "Mwah mwah mwah 😚 — " + CONFIG.pengirim,
+    ps: 'P.S. git commit -m "maaf ya sayangku, aku cinta kamu 🌸"'
+  };
+
+  var VOLD_LINES = [
+    "Hihihi~ jangan maafin dia Cilaaa! 😈 Mending ikut aku aja, aku jahatnya cuma dikit kok 🐍",
+    "Eh?! Kok nolak lagi sih?! Dia tuh jahil banget tau! (padahal aku lebih jahat sih 🙈) Grrr!",
+    "Cinta itu lemah!! ...eh tapi lilynya cantik juga ya 🌸 hiks. Yaudah deh, aku pergi dulu... 😭"
+  ];
+  // =======================================
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+  function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
+  var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var fx = $("fx");
+
+  /* ---------- Bunga lily (SVG) ---------- */
+  var PETAL = "M50 50 C 36 38, 38 14, 50 3 C 62 14, 64 38, 50 50 Z";
+  var lilyCount = 0;
+  function lilyHTML(still) {
+    var id = "lg" + (++lilyCount);
+    var s = '<svg class="lily' + (still ? " still" : "") + '" viewBox="0 0 100 100" aria-hidden="true"><defs>' +
+      '<linearGradient id="' + id + 'f" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f48aa9"/><stop offset=".45" stop-color="#fcd5e0"/><stop offset="1" stop-color="#ffffff"/></linearGradient>' +
+      '<linearGradient id="' + id + 'b" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e0638a"/><stop offset=".5" stop-color="#f6bfd0"/><stop offset="1" stop-color="#fde9ef"/></linearGradient>' +
+      "</defs>";
+    [30, 90, 150, 210, 270, 330].forEach(function (a, i) {
+      s += '<g transform="rotate(' + a + ' 50 50)"><g class="petal" style="animation-delay:' + (i * 0.08).toFixed(2) + 's">' +
+           '<path d="' + PETAL + '" fill="url(#' + id + 'b)"/></g></g>';
+    });
+    [0, 60, 120, 180, 240, 300].forEach(function (a, i) {
+      s += '<g transform="rotate(' + a + ' 50 50)"><g class="petal" style="animation-delay:' + (0.5 + i * 0.09).toFixed(2) + 's">' +
+           '<path d="' + PETAL + '" fill="url(#' + id + 'f)"/>' +
+           '<path d="M50 48 C 49 36, 49 22, 50 12" fill="none" stroke="#e0547a" stroke-opacity=".45" stroke-width="1.2" stroke-linecap="round"/>' +
+           '<circle cx="48" cy="26" r=".9" fill="#e0547a" fill-opacity=".5"/><circle cx="52" cy="32" r=".9" fill="#e0547a" fill-opacity=".5"/>' +
+           "</g></g>";
+    });
+    s += '<g class="stamens">';
+    [-55, -33, -11, 11, 33, 55].forEach(function (a) {
+      s += '<g transform="rotate(' + a + ' 50 50)"><line x1="50" y1="50" x2="50" y2="33" stroke="#e8a23a" stroke-width="1.4" stroke-linecap="round"/>' +
+           '<ellipse cx="50" cy="32" rx="2.2" ry="3.4" fill="#d9822b"/></g>';
+    });
+    s += '<circle cx="50" cy="50" r="3.2" fill="#f2d16b"/></g></svg>';
+    return s;
+  }
+  function petalHTML() {
+    return '<svg viewBox="0 0 100 100" style="width:100%;height:100%" aria-hidden="true"><path d="' + PETAL + '" fill="#fcd5e0" stroke="#f27ca0" stroke-opacity=".6" stroke-width="1.5"/></svg>';
+  }
+
+  /* ---------- Efek visual ---------- */
+  function spawnFall(opts) {
+    if (reduceMotion) return;
+    var size = opts.size || (22 + Math.random() * 34);
+    var f = el("div", "fall");
+    f.style.left = Math.random() * 100 + "%";
+    f.style.width = size + "px";
+    f.style.height = size + "px";
+    f.style.animationDuration = (opts.dur || (7 + Math.random() * 6)) + "s";
+    var inner = el("div", "sway");
+    inner.style.animationDuration = (2 + Math.random() * 2) + "s";
+    inner.innerHTML = opts.lily ? lilyHTML(true) : petalHTML();
+    f.appendChild(inner);
+    f.addEventListener("animationend", function (e) { if (e.target === f && f.parentNode) f.parentNode.removeChild(f); });
+    fx.appendChild(f);
+  }
+  function rainLilies(n) {
+    for (var i = 0; i < n; i++) {
+      (function (k) {
+        setTimeout(function () { spawnFall({ lily: Math.random() < 0.55, dur: 3.2 + Math.random() * 2.6 }); }, k * 90);
+      })(i);
+    }
+  }
+  function hearts(n) {
+    if (reduceMotion) return;
+    for (var i = 0; i < n; i++) {
+      var h = el("span", "rise-heart", "♥");
+      h.style.left = Math.random() * 100 + "%";
+      h.style.fontSize = 16 + Math.random() * 28 + "px";
+      h.style.animationDuration = 2.4 + Math.random() * 2.2 + "s";
+      h.style.setProperty("--dx", (Math.random() * 120 - 60) + "px");
+      h.style.setProperty("--rot", (Math.random() * 60 - 30) + "deg");
+      h.addEventListener("animationend", (function (node) { return function () { if (node.parentNode) node.parentNode.removeChild(node); }; })(h));
+      fx.appendChild(h);
+    }
+  }
+  function burst(x, y, n, colors, dist) {
+    if (reduceMotion) return;
+    for (var i = 0; i < n; i++) {
+      var s = el("span", "spark", i % 3 === 0 ? "♥" : "✦");
+      var ang = (Math.PI * 2 * i) / n + Math.random() * 0.4;
+      var d = dist * (0.6 + Math.random() * 0.6);
+      s.style.left = x + "px";
+      s.style.top = y + "px";
+      s.style.fontSize = 10 + Math.random() * 12 + "px";
+      if (colors) s.style.color = colors[i % colors.length];
+      s.style.setProperty("--dx", Math.cos(ang) * d + "px");
+      s.style.setProperty("--dy", Math.sin(ang) * d + "px");
+      s.addEventListener("animationend", (function (node) { return function () { if (node.parentNode) node.parentNode.removeChild(node); }; })(s));
+      fx.appendChild(s);
+    }
+  }
+  function fireworks() {
+    var w = window.innerWidth, h = window.innerHeight;
+    var cols = ["#f3d98c", "#e2b04a", "#ffb8cc", "#ffffff"];
+    for (var i = 0; i < 7; i++) {
+      (function (k) {
+        setTimeout(function () {
+          burst(w * (0.15 + Math.random() * 0.7), h * (0.15 + Math.random() * 0.4), 16, cols, 70);
+        }, k * 380);
+      })(i);
+    }
+  }
+  document.addEventListener("click", function (e) {
+    if (!e.clientX && !e.clientY) return;
+    burst(e.clientX, e.clientY, 6, null, 45);
+  });
+
+  var ambient = null;
+  function startAmbient() {
+    if (reduceMotion || ambient) return;
+    ambient = setInterval(function () {
+      if (document.hidden || fx.querySelectorAll(".fall").length > 12) return;
+      spawnFall({ lily: Math.random() < 0.3 });
+    }, 1100);
+  }
+
+  /* ---------- Surat ---------- */
+  function renderLetter() {
+    var paper = $("paper");
+    clear(paper);
+    var i = 0;
+    function add(node) {
+      node.style.animationDelay = (i * 0.6 + 0.8) + "s";
+      paper.appendChild(node);
+      i++;
+    }
+    add(el("p", "to", LETTER.to));
+    LETTER.paragraphs.forEach(function (t) { add(el("p", "", t)); });
+    add(el("p", "sign", LETTER.sign));
+    add(el("p", "ps", LETTER.ps));
+    return i;
+  }
+
+  /* ---------- Buka amplop ---------- */
+  var envelope = $("envelope");
+  var opened = false;
+
+  function showLetter() {
+    $("stage").hidden = true;
+    $("letters").hidden = false;
+    var count = renderLetter();
+    var wait = reduceMotion ? 0 : (count * 0.6 + 1.8) * 1000;
+    setTimeout(function () { $("ask").hidden = false; }, wait);
+    try {
+      $("lilyTr").innerHTML = lilyHTML(false);
+      $("lilyBl").innerHTML = lilyHTML(false);
+      $("cornerTr").className += " on";
+      $("cornerBl").className += " on";
+      rainLilies(8);
+      startAmbient();
+    } catch (err) { /* dekorasi gagal, surat tetap tampil */ }
+  }
+
+  function openEnvelope() {
+    if (opened) return;
+    opened = true;
+    envelope.className += " open";
+    envelope.disabled = true;
+    try { $("bloomSpot").innerHTML = '<span class="fade">' + lilyHTML(false) + "</span>"; } catch (err) {}
+
+    if (reduceMotion) { showLetter(); return; }
+    $("owl").className += " leave";
+    setTimeout(function () { hearts(12); }, 500);
+    setTimeout(function () { envelope.className += " away"; }, 2000);
+    setTimeout(showLetter, 2600);
+  }
+  envelope.addEventListener("click", openEnvelope);
+
+  /* ---------- Pilihan: maafin atau nggak ---------- */
+  var yes = $("yes"), no = $("no"), choices = $("choices");
+  var vold = $("vold"), bubble = $("bubble"), spell = $("spell");
+  var noCount = 0, busy = false, forgiven = false;
+
+  function hideVold() {
+    vold.className = "vold";
+  }
+
+  function forgive() {
+    if (forgiven) return;
+    forgiven = true;
+    hideVold();
+    clear(choices);
+    choices.appendChild(el("p", "thanks", "Makasiiih, sayaaang 🥹💞 Sihir cinta menang! +100 poin buat Gryffindor 🏆🦁 Aku jagain senyummu terus yaa, janji!"));
+    if (reduceMotion) return;
+    var fin = el("div", "finale");
+    fin.innerHTML = '<div class="fade">' + lilyHTML(false) + "</div>";
+    document.body.appendChild(fin);
+    setTimeout(function () { if (fin.parentNode) fin.parentNode.removeChild(fin); }, 4000);
+    hearts(40);
+    rainLilies(34);
+    fireworks();
+  }
+
+  function showVold(line, last) {
+    busy = true;
+    bubble.textContent = line;
+    vold.className = "vold show";
+    setTimeout(function () {
+      if (forgiven) return;
+      spell.className = "spellword show";
+      vold.className = "vold show zap";
+      rainLilies(14);
+      burst(window.innerWidth * 0.8, window.innerHeight * 0.8, 18, ["#ffb8cc", "#ffffff", "#f3d98c"], 80);
+      setTimeout(function () {
+        spell.className = "spellword";
+        hideVold();
+        if (last) {
+          no.textContent = "Maafin 💕";
+          no.className = "btn yes";
+        }
+        busy = false;
+      }, 1150);
+    }, 2800);
+  }
+
+  yes.addEventListener("click", forgive);
+  no.addEventListener("click", function () {
+    if (forgiven || busy) return;
+    if (noCount >= 3) { forgive(); return; }
+    noCount++;
+    no.className = "btn no shake";
+    setTimeout(function () { if (noCount < 3) no.className = "btn no"; }, 420);
+    if (noCount === 1) no.textContent = "Tetep nggak mau 😤";
+    if (noCount === 2) no.textContent = "Hmm... nggak deh? 🥺";
+    showVold(VOLD_LINES[noCount - 1], noCount === 3);
+  });
+
+  /* ---------- Lilin melayang ---------- */
+  function buildCandles() {
+    var box = $("candles");
+    var xs = [4, 15, 27, 39, 51, 63, 75, 86, 95];
+    xs.forEach(function (x, i) {
+      var c = el("div", "candle");
+      c.style.left = x + "%";
+      c.style.top = (6 + ((i * 37) % 90)) + "px";
+      c.style.animationDuration = (4 + (i % 4)) + "s";
+      c.style.animationDelay = "-" + (i * 0.7) + "s";
+      c.innerHTML = '<span class="flame"></span><span class="wax"></span>';
+      box.appendChild(c);
+    });
+  }
+  try { buildCandles(); } catch (err) {}
+})();
+</script>
+</body>
+</html>
